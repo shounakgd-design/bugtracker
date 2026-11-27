@@ -11,12 +11,27 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class AdminUserService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+
+    public List<RegisterResponse> getAllUsers() {
+        return userRepository.findAll()
+            .stream()
+            .map(user -> new RegisterResponse(
+                user.getId(),
+                user.getName(),
+                user.getEmail(),
+                user.getRole().name(),
+                user.isActive() ? "Active" : "Inactive"
+            ))
+            .toList();
+    }
 
     public RegisterResponse createUser(AdminCreateUserRequest request) {
 

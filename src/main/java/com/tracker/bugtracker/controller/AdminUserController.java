@@ -10,15 +10,22 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/admin/users")
 @RequiredArgsConstructor
+@PreAuthorize("hasRole('ADMIN')")
 public class AdminUserController {
 
     private final AdminUserService adminUserService;
 
+    @GetMapping
+    public List<RegisterResponse> getAllUsers() {
+        return adminUserService.getAllUsers();
+    }
+
     @PostMapping
-    @PreAuthorize("hasRole('ADMIN')")
     public RegisterResponse createUser(
             @Valid @RequestBody AdminCreateUserRequest request) {
 
@@ -26,7 +33,6 @@ public class AdminUserController {
     }
 
     @PutMapping("/reset-password")
-    @PreAuthorize("hasRole('ADMIN')")
     public String resetUserPassword(
             @Valid @RequestBody ResetPasswordRequest request) {
 

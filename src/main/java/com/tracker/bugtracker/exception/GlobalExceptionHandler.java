@@ -1,4 +1,3 @@
-
 package com.tracker.bugtracker.exception;
 
 import org.springframework.http.HttpStatus;
@@ -29,6 +28,9 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, String>> handleGeneralErrors(
             Exception ex) {
+
+        // Temporarily print the actual error in the Spring Boot terminal
+        ex.printStackTrace();
 
         Map<String, String> error = new HashMap<>();
         error.put("message", "An unexpected error occurred");
