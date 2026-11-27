@@ -32,3 +32,6 @@ build/
 ### VS Code ###
 .vscode/
 .DS_Store
+
+# Local application configuration and secrets
+src/main/resources/application.properties
